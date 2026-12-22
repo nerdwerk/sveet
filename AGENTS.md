@@ -11,7 +11,7 @@ How to work in this repo. Read it before changing anything.
 | Layer   | Choice                                                                                   |
 | ------- | ---------------------------------------------------------------------------------------- |
 | App     | SvelteKit 3 + Svelte 5 runes, `adapter-bun` compiled into one executable                 |
-| Runtime | bun ≥ 1.4.4 for everything                                                               |
+| Runtime | bun ≥ 1.4.5 for everything                                                               |
 | Data    | SQLite via `bun:sqlite` + Drizzle; migrations committed in `drizzle/`                    |
 | Auth    | Better Auth, magic links only                                                            |
 | Mail    | `src/lib/server/mail.ts`: console in dev, Scaleway TEM when built                        |

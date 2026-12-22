@@ -1,5 +1,5 @@
 # The dev VM. Run it through `bun run sandbox`, which adds the mounts and ports YAML can't express.
-image: oven/bun:1.4.4
+image: oven/bun:1.4.5
 cpus: 4
 memory: 6G
 env:
