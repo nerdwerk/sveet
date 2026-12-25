@@ -4,6 +4,8 @@ All notable changes to sveet. Format: [Keep a Changelog](https://keepachangelog.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-25
+
 ### Changed
 
 - Skills, from building [onelink.ninja](https://onelink.ninja): `sveet-feature` covers the 512 KB body limit and 403s for API clients, `sveet-setup` makes a home-screen icon from the user's logo, and `sveet-admin` shows the mail transport.
@@ -81,7 +83,8 @@ The agent-first release, shaped by building and running [onelink.ninja](https://
 
 - Initial sveet: SvelteKit 2 + Svelte 5, Drizzle + libSQL, Better Auth (email + password), shadcn-svelte + Tailwind 4, bun + devbox, Docker → Fly.io, Svelte MCP, and `AGENTS.md`.
 
-[Unreleased]: https://github.com/nerdwerk/sveet/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/nerdwerk/sveet/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/nerdwerk/sveet/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/nerdwerk/sveet/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/nerdwerk/sveet/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nerdwerk/sveet/compare/v0.1.0...v1.0.0
