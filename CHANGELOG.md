@@ -4,6 +4,20 @@ All notable changes to sveet. Format: [Keep a Changelog](https://keepachangelog.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-25
+
+### Added
+
+- ESLint fails on promises that are never awaited in `src/` (`@typescript-eslint/no-floating-promises` with `checkThenables`). Drizzle queries only run when awaited, so a forgotten `await` silently dropped the write.
+
+### Changed
+
+- Bun 1.4.5 everywhere: `Dockerfile`, `Sandboxfile`, CI and `engines`. Existing sandboxes pick it up after `bun run sandbox rm` (this deletes the logins stored in the VM) and `bun run sandbox`.
+- All dependencies refreshed within their major versions.
+- `bun run check` uses plain `svelte-check`; `--tsgo` and `@typescript/native` are gone.
+- `layout.css` imports `@ui-sdk/core/layer.css` instead of declaring `@layer ui-sdk` itself.
+- `bun run deps:update` installs the matching Chromium when Playwright changes, and restores the exact lockfile when `verify` fails.
+
 ## [1.0.1] - 2026-11-24
 
 ### Changed
@@ -59,7 +73,8 @@ The agent-first release, shaped by building and running [onelink.ninja](https://
 
 - Initial sveet: SvelteKit 2 + Svelte 5, Drizzle + libSQL, Better Auth (email + password), shadcn-svelte + Tailwind 4, bun + devbox, Docker → Fly.io, Svelte MCP, and `AGENTS.md`.
 
-[Unreleased]: https://github.com/nerdwerk/sveet/compare/v1.0.1...HEAD
+[Unreleased]: https://github.com/nerdwerk/sveet/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/nerdwerk/sveet/compare/v1.0.1...v1.1.0
 [1.0.1]: https://github.com/nerdwerk/sveet/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/nerdwerk/sveet/compare/v0.1.0...v1.0.0
 [0.1.0]: https://github.com/nerdwerk/sveet/releases/tag/v0.1.0
