@@ -32,6 +32,8 @@ Get the user's OK, then commit the spec on its own.
 - Validate every input on the server and cap lengths, even when the UI does too.
 - Unit-test only non-trivial logic (a branch that matters, parsing, money, security, permissions): one small `*.test.ts` next to the code, with `createTestDb()`, the seed fixtures and `createFakeMailer()`. Trivial code gets no test.
 - New env vars go in `src/env.ts` with a `description`, `.env.example` and, if needed in production, `fly.toml` (non-secret) or `fly secrets set` (secret).
+- API endpoints (`+server.ts`): SvelteKit answers 403 to a POST, PUT, PATCH or DELETE that has neither an `Origin` header nor a non-form `content-type`, such as a bare `curl -X DELETE`. The app's own pages are fine. Tell API clients to send `content-type: application/json`; never turn the CSRF check off.
+- File uploads: the built server refuses bodies over 512 KB with a 413, and the dev server doesn't show it. Set `BODY_SIZE_LIMIT` (like `'12M'`) in `fly.toml` and in the `env` of `tests/e2e/fixtures.ts`.
 - Run `bun run test:unit --run <path>` while you iterate.
 
 ## 4. UI

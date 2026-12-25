@@ -62,7 +62,7 @@ Add an e2e test that expects `200` and `{"status":"ok"}`. Health checks don't co
 ## 3. /admin
 
 1. Write `requireSuperuser(locals)` in `src/lib/server/admin/`. It throws `error(404)` for everyone else, including signed-out visitors, so the route's existence isn't revealed.
-2. Add `src/routes/admin/+layout.server.ts`, which calls it, and `+page.svelte`, which shows totals (users, rows of the main tables), signups over the last 30 days, and a health panel (database size, applied migrations, uptime).
+2. Add `src/routes/admin/+layout.server.ts`, which calls it, and `+page.svelte`, which shows totals (users, rows of the main tables), signups over the last 30 days, and a health panel (database size, applied migrations, uptime, and `MAIL_TRANSPORT`, so `console` in production stands out).
 3. E2E: a seeded superuser sees the page; another seeded user and a signed-out visitor both get 404.
 
 Keep it read-only at first. Add destructive actions (delete user, hide content) one at a time, each behind a confirm step, with a test.
