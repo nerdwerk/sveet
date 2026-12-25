@@ -4,6 +4,14 @@ All notable changes to sveet. Format: [Keep a Changelog](https://keepachangelog.
 
 ## [Unreleased]
 
+### Changed
+
+- Skills, from building [onelink.ninja](https://onelink.ninja): `sveet-feature` covers the 512 KB body limit and 403s for API clients, `sveet-setup` makes a home-screen icon from the user's logo, and `sveet-admin` shows the mail transport.
+
+### Fixed
+
+- `bun run lint` no longer fails on files agent tools write for themselves (`.claude/`, `skills/system/`).
+
 ## [1.1.0] - 2026-12-25
 
 ### Added

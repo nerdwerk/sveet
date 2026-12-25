@@ -14,5 +14,6 @@ bun.lockb
 # Vendored skills (hashes pinned in skills-lock.json)
 .agents/skills/svelte-*
 .agents/skills/ui-sdk
-.claude/skills/svelte-*
-.claude/skills/ui-sdk
+
+# Written by Claude Code in its own style; its skills are links to .agents/
+/.claude/

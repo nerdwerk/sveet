@@ -28,6 +28,10 @@ playwright-report
 # Claude Code — personal settings stay local
 .claude/settings.local.json
 
+# Files agent tools write for themselves; lint and format skip whatever is ignored here
+.claude/worktrees/
+/skills/system/
+
 # bun compile temp files
 *.bun-build
 
