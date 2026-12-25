@@ -29,6 +29,12 @@ export default defineConfig(
 		}
 	},
 	{
+		files: ['src/**/*.ts', 'src/**/*.svelte'],
+		languageOptions: { parserOptions: { projectService: true, extraFileExtensions: ['.svelte'] } },
+		// Drizzle queries only run when awaited: a forgotten `await` silently drops the write.
+		rules: { '@typescript-eslint/no-floating-promises': ['error', { checkThenables: true }] }
+	},
+	{
 		files: ['**/*.svelte', '**/*.svelte.ts', '**/*.svelte.js'],
 		languageOptions: {
 			parserOptions: {

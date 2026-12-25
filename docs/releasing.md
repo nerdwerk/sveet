@@ -9,12 +9,17 @@ A release has two artifacts that must match:
 
 ## Steps
 
-1. In a commit or PR: add a `## [X.Y.Z]` section to `CHANGELOG.md` and set the version in **both** `package.json` → `sveet.version` and `packages/sv/package.json` → `version`. Merge it to `main`.
+1. Land your changes on `main` with their notes under `## [Unreleased]` in `CHANGELOG.md`. Dependency updates count: one line is enough. Never edit version numbers by hand: there are three, and CI fails when they differ.
 2. On `main` in your usual checkout, run:
+
    ```sh
-   packages/sv/release.sh   # needs `bunx npm login` as a member of the nerdwerk org
+   packages/sv/release.sh minor   # or patch, major, X.Y.Z; needs `bunx npm login` as a member of the nerdwerk org
    ```
-   It checks the versions, changelog, branch and npm login first, runs `verify` and the add-on test (`sv create --add` with the local add-on, then `verify` in the new project), then tags `vX.Y.Z`, pushes `main` and the tag, and publishes `@nerdwerk/sv`. If something fails halfway, fix it and run it again: it skips what's already done.
+
+   It checks the branch and npm login, sets the version in `package.json` (`version` and `sveet.version`) and `packages/sv/package.json`, dates the changelog section and commits that as `Release X.Y.Z`. Then it runs `verify` and the add-on test (`sv create --add` with the local add-on, then `verify` in the new project), tags `vX.Y.Z`, pushes `main` and the tag, and publishes `@nerdwerk/sv`.
+
+   If something fails halfway, fix it, commit, and run `packages/sv/release.sh` **without an argument**: it releases the version already in `package.json` and skips what's already done.
+
 3. Smoke-test the published package with both commands from the README, in an empty folder.
 
 ## Known issue: first run under bunx
